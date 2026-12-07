@@ -401,12 +401,6 @@ variable "scale_out_cooldown" {
   default     = 60
 }
 
-variable "init_image" {
-  description = "Image of the init container that writes the config files. It needs /bin/sh, printf, date, mkdir and chmod, and apk when tls_mode = self_signed."
-  type        = string
-  default     = "public.ecr.aws/docker/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
-}
-
 variable "capacity_provider_strategy" {
   description = "Capacity provider strategy for the ECS service. If not specified, uses FARGATE launch type."
   type = list(object({
