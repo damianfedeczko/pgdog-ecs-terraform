@@ -230,6 +230,7 @@ pgdog = {
 | `min_capacity` | Minimum number of ECS tasks for auto-scaling | `number` | `2` | no |
 | `max_capacity` | Maximum number of ECS tasks for auto-scaling | `number` | `10` | no |
 | `capacity_provider_strategy` | Capacity provider strategy (if not set, uses FARGATE launch type) | `list(object)` | `null` | no |
+| `init_image` | Image of the init container that writes the config files (needs /bin/sh, printf, date, mkdir, chmod; apk when tls_mode = self_signed) | `string` | Alpine 3.24.4, pinned by its multi-arch index digest | no |
 
 ```hcl
 # Default: Fargate
